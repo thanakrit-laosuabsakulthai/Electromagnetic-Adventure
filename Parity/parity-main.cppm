@@ -20,14 +20,8 @@ int main()
 
 	world.announce.suspense_level = 1;
 	
-	world.event<Summon_Demon>(DemonForm::MagneticMageDemon, Landmark::OrdinaryCattail);
+	// world.event<Summon_Demon>(DemonForm::MagneticMageDemon, Landmark::OrdinaryCattail);
 	world.event<Rule_Of_Adventure>();
-	
-	
-	
-	
-	
-	
 	
 	// world.event<Amusement_A>();
 	

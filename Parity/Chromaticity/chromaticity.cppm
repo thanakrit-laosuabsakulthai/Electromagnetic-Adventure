@@ -18,8 +18,6 @@ export namespace Parity
 //
 
 export struct Beware_Of_Chromaticity : Rule {
-	static inline bool bewaring = false;
-	static inline Landmark remember_landmark = Landmark::DiamondOfCattail;
 	void execute(Overworld &world) override;
 };
 

@@ -27,6 +27,7 @@ export struct PlayerPosession {
 	Iridescent active_optical_effect;
 	Inventory inventory;
 	int inventory_capacity = 4;
+	bool has_chromaticity_omen = false;
 };
 
 export using Treasury = std::map<PlayerIdentity, PlayerPosession>;

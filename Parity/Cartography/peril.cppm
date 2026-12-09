@@ -46,7 +46,7 @@ void Knockback_Adventurer::execute(Overworld &world) {
 	world.event<Travel>(); // Set the landmark_of_destination
 	world.event<Knockback>(); // Teleport the adventurer to the landmark_of_destination
 	world.event<Potential_Of_Warfare_At_Active_Player>(); // Check for combat after knockback
-	world.event<Omen_Of_Chromaticity>();
+	world.event<Beware_Of_Chromaticity>(); // Check for chromaticity omen after knockback
 }
 
 void Perpetrate::execute(Overworld &world) {
