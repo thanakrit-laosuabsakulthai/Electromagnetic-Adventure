@@ -84,10 +84,11 @@ void Move_One_Space::execute(Overworld &world) {
 	world.event<Embark>();
 	world.event<Choice_Of_Passage>();
 	world.event<Decision_Of_Passage>();
+	world.event<Beware_Of_Chromaticity>();
 	world.event<Travel>();
 	world.event<Arrival>();
 	world.event<Omen_Of_Corruption>(); // In adventure.cppm
-	world.event<Omen_Of_Chromaticity>(); // In chromaticity.cppm
+	world.event<Omen_Of_Chromaticity>();
 }
 
 
@@ -108,10 +109,11 @@ void Apply_Optional_Journey::execute(Overworld &world) {
 	if (world.expedition.is_journey_declined) {
 		world.event<Decline_Journey>();
 	} else {
+		world.event<Beware_Of_Chromaticity>();
 		world.event<Travel>();
 		world.event<Arrival>();
 		world.event<Omen_Of_Corruption>(); // In adventure.cppm
-		world.event<Omen_Of_Chromaticity>(); // In chromaticity.cppm
+		world.event<Omen_Of_Chromaticity>();
 		// If there are more optional moves left, ask the player if they want to move again
 		if (amount_of_optional_move > 1) {
 			world.event<Move_One_Space_Optional>(amount_of_optional_move - 1);
@@ -131,17 +133,6 @@ void Teleport::execute(Overworld &world) {
 	
 	world.expedition.municipality.teleport(world.active_player, world.expedition.landmark_of_destination);
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 } // namespace Parity

@@ -19,7 +19,15 @@ int main()
 	// Parity::print_all_landmark_notations(); // Testing for now
 
 	world.announce.suspense_level = 1;
+	
+	world.event<Summon_Demon>(DemonForm::MagneticMageDemon, Landmark::OrdinaryCattail);
 	world.event<Rule_Of_Adventure>();
+	
+	
+	
+	
+	
+	
 	
 	// world.event<Amusement_A>();
 	

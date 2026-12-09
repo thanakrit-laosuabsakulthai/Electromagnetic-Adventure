@@ -190,9 +190,6 @@ void Celestial_Clause_Dayspring::execute(Overworld &world) {
 }
 
 
-
-
-
 void Celestial_Clause_RestingPlace::execute(Overworld &world) {
 	// world.event<Gain_Optical_Item>(Optics::RadioWaves);
 

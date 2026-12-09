@@ -175,7 +175,18 @@ void Open_Prismarine::execute(Overworld &world) {
 	world.event<Apply_Prismatism>();
 }
 
+void Beware_Of_Chromaticity::execute(Overworld &world) {
+	Beware_Of_Chromaticity::bewaring = true;
+	Beware_Of_Chromaticity::remember_landmark = world.getLandmarkOfActivePlayer();
+}
+
 void Omen_Of_Chromaticity::execute(Overworld &world) {
+	if(Beware_Of_Chromaticity::bewaring) {
+		Beware_Of_Chromaticity::bewaring = false;
+		if(Beware_Of_Chromaticity::remember_landmark == world.getLandmarkOfActivePlayer()) {
+			return;
+		}
+	}
 	
 	Landmark current_landmark = world.getLandmarkOfActivePlayer();
 	ApparentColor current_color = world.getColorUnderActivePlayer();

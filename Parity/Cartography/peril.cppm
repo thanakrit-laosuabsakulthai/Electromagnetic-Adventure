@@ -18,6 +18,7 @@ export module Parity.Peril;
 	import Parity.Journey;
 	import Parity.Warfare;
 	import Parity.ScoutFly;
+	import Parity.Chromaticity;
 #endif
 
 export namespace Parity {
@@ -45,7 +46,7 @@ void Knockback_Adventurer::execute(Overworld &world) {
 	world.event<Travel>(); // Set the landmark_of_destination
 	world.event<Knockback>(); // Teleport the adventurer to the landmark_of_destination
 	world.event<Potential_Of_Warfare_At_Active_Player>(); // Check for combat after knockback
-	// This will not activate the color effect because the adventurer is knocked back, not moving by choice.
+	world.event<Omen_Of_Chromaticity>();
 }
 
 void Perpetrate::execute(Overworld &world) {
